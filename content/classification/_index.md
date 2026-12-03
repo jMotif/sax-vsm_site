@@ -3,18 +3,19 @@ title: "Time series classification"
 weight: 4
 summary: "Training and running the SAX-VSM classifier from the command line, and reading the patterns behind its decisions."
 ---
-This module walks through classifying time series with the SAX-VSM Java implementation — from building the jar to interpreting *why* the classifier decided the way it did. The transcripts below were captured with `sax-vsm` 2.0.1; the classifier is unchanged in 2.1.0 (that release rewrote the clustering package and added degenerate-input guards), and the classification and sampler results below were re-verified against 2.1.0.
+This module walks through classifying time series with the SAX-VSM Java implementation — from building the jar to interpreting *why* the classifier decided the way it did. The transcripts below come from the `sax-vsm` 2.1.1 release jar. The classification results match those first captured with 2.0.1; the releases since then rewrote the clustering package (2.1.0) and fixed k-means edge cases (2.1.1).
 
 ## 1. Get the code
 
-SAX-VSM ships on Maven Central as `net.seninp:sax-vsm:2.1.0`. For command-line use, build the self-contained jar from [the repository]({{< param github >}}):
+SAX-VSM ships on Maven Central as `net.seninp:sax-vsm:2.1.1`. The examples run from the root of [the repository]({{< param github >}}), which holds the data files. Build the self-contained jar there at the release tag, or download `sax-vsm-2.1.1-jar-with-dependencies.jar` from the [2.1.1 release](https://github.com/jMotif/sax-vsm_classic/releases/tag/sax-vsm-2.1.1) into `target/`:
 
 ```bash
 $ git clone https://github.com/jMotif/sax-vsm_classic.git
 $ cd sax-vsm_classic
+$ git checkout sax-vsm-2.1.1
 $ mvn -P single -DskipTests package
 ...
-[INFO] Building jar: target/sax-vsm-2.1.0-jar-with-dependencies.jar
+[INFO] Building jar: .../target/sax-vsm-2.1.1-jar-with-dependencies.jar
 ```
 
 ## 2. Run the classifier
@@ -24,16 +25,16 @@ The class `net.seninp.jmotif.SAXVSMClassifier` trains on one file and evaluates 
 Here is a run on the classic [Gun/Point dataset](https://www.cs.ucr.edu/~eamonn/time_series_data/) (two classes: an actor draws a gun, or just points a finger; 50 training and 150 test series of length 150):
 
 ```text
-$ java -cp "target/sax-vsm-2.1.0-jar-with-dependencies.jar" net.seninp.jmotif.SAXVSMClassifier \
+$ java -cp "target/sax-vsm-2.1.1-jar-with-dependencies.jar" net.seninp.jmotif.SAXVSMClassifier \
     -train src/resources/data/Gun_Point/Gun_Point_TRAIN \
     -test src/resources/data/Gun_Point/Gun_Point_TEST \
     -w 33 -p 17 -a 15
-... INFO net.seninp.jmotif.SAXVSMClassifier - trainData classes: 2, series length: 150
-... INFO net.seninp.jmotif.SAXVSMClassifier -  training class: 1 series: 24
-... INFO net.seninp.jmotif.SAXVSMClassifier -  training class: 2 series: 26
-... INFO net.seninp.jmotif.SAXVSMClassifier - testData classes: 2, series length: 150
-... INFO net.seninp.jmotif.SAXVSMClassifier -  test class: 1 series: 76
-... INFO net.seninp.jmotif.SAXVSMClassifier -  test class: 2 series: 74
+... INFO net.seninp.jmotif.SAXVSMClassifier -- trainData classes: 2, series length: 150
+... INFO net.seninp.jmotif.SAXVSMClassifier --  training class: 1 series: 24
+... INFO net.seninp.jmotif.SAXVSMClassifier --  training class: 2 series: 26
+... INFO net.seninp.jmotif.SAXVSMClassifier -- testData classes: 2, series length: 150
+... INFO net.seninp.jmotif.SAXVSMClassifier --  test class: 1 series: 76
+... INFO net.seninp.jmotif.SAXVSMClassifier --  test class: 2 series: 74
 classification results: strategy EXACT, window 33, PAA 17, alphabet 15,  accuracy 0.98667,  error 0.01333
 ```
 
@@ -44,35 +45,44 @@ Two of the 150 test series are misclassified. On the three-class CBF benchmark t
 The discretization parameters matter, and guessing them is no fun. The jar's main class is a [DiRect (DIviding RECTangles)](https://link.springer.com/article/10.1007/BF00941892) sampler that searches the (window, PAA, alphabet) space against cross-validation error, so `java -jar` runs it directly:
 
 ```text
-$ java -jar target/sax-vsm-2.1.0-jar-with-dependencies.jar \
+$ java -jar target/sax-vsm-2.1.1-jar-with-dependencies.jar \
     -train src/resources/data/Gun_Point/Gun_Point_TRAIN \
     -test src/resources/data/Gun_Point/Gun_Point_TEST \
     -wmin 10 -wmax 150 -pmin 5 -pmax 75 -amin 2 -amax 18 --hold_out 1 -i 3
 ...
-min CV error 0.00 reached at [80, 40, 10], [33, 17, 15], will use Params [windowSize=33, paaSize=17,
-  alphabetSize=15, nThreshold=0.01, nrStartegy=NONE, cvError=0.0]
-error 0.06,    strategy MINDIST, window 33, PAA 17, alphabet 15, (CV error 0.02)
-error 0.02667, strategy EXACT,   window 33, PAA 17, alphabet 10, (CV error 0.00)
-error 0.01333, strategy NONE,    window 33, PAA 17, alphabet 15, (CV error 0.00)
-all done in # 708 ms
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- running sampling for MINDIST strategy...
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- iteration: 0, minimal value 0.16 at 80, 40, 10
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- @0.86	126.66666666666666	40.0	10.0
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- @1.0	33.333333333333336	40.0	10.0
+...
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- MAX allowed iterations num reached
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- min CV error 0.00 reached at [80, 40, 10], [33, 17, 15], will use Params [windowSize=33, paaSize=17, alphabetSize=15, nThreshold=0.01, nrStrategy=NONE, cvError=0.0]
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- classification results: error 0.06, params: strategy MINDIST, window 33, PAA 17, alphabet 15, ( CV error 0.02)
+#src/resources/data/Gun_Point/Gun_Point_TRAIN, 0.06, MINDIST, 33, 17, 15, 0.02
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- classification results: error 0.02667, params: strategy EXACT, window 33, PAA 17, alphabet 10, ( CV error 0.00)
+#src/resources/data/Gun_Point/Gun_Point_TRAIN, 0.02667, EXACT, 33, 17, 10, 0.00
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- classification results: error 0.01333, params: strategy NONE, window 33, PAA 17, alphabet 15, ( CV error 0.00)
+#src/resources/data/Gun_Point/Gun_Point_TRAIN, 0.01333, NONE, 33, 17, 15, 0.00
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- all done in # 3000 ms; that is 0d0h0m3s0ms
 ```
 
-Each evaluated point is logged as `@<error> <window> <paa> <alphabet>`; the run finishes with the best operating point per numerosity-reduction strategy. The `-w 33 -p 17 -a 15` setting used in section 2 is exactly what the sampler lands on.
+The excerpt omits the DEBUG lines and most evaluated points. Each evaluated point is logged as `@<error> <window> <paa> <alphabet>`; the run finishes with the best operating point per numerosity-reduction strategy. The `-w 33 -p 17 -a 15` setting used in section 2 is exactly what the sampler lands on.
 
 ## 4. See why: the class-characteristic patterns
 
 Interpretability is the point of SAX-VSM: every tf·idf weight belongs to a SAX word, and every SAX word maps back to a shape in the signal. The class `net.seninp.jmotif.direct.SAXVSMPatternExplorer` prints the highest-weighted words per class, the series that contain them, and their locations (its positional arguments are train file, test file, window, PAA, alphabet, strategy):
 
 ```text
-$ java -cp "target/sax-vsm-2.1.0-jar-with-dependencies.jar" net.seninp.jmotif.direct.SAXVSMPatternExplorer \
+$ java -cp "target/sax-vsm-2.1.1-jar-with-dependencies.jar" net.seninp.jmotif.direct.SAXVSMPatternExplorer \
     src/resources/data/Gun_Point/Gun_Point_TRAIN src/resources/data/Gun_Point/Gun_Point_TEST 33 17 15 EXACT
+...
 Class key: 1
-"mmmmmmlkigedcbbbb", 0.07139
-"nnnnmljhfedcccccc", 0.06855
+"mmmmmmlkigedcbbbb", 0.07139109545383755
+"nnnnmljhfedcccccc", 0.06855348272682622
 ...
 Class key: 2
-"aaabcfiklllllllll", 0.07585
-"cccccccdgjlmnnnnn", 0.06809
+"aaabcfiklllllllll", 0.07584953814054989
+"cccccccdgjlmnnnnn", 0.06809101915593377
 ...
 ```
 
