@@ -73,7 +73,7 @@ $ java -jar target/sax-vsm-{{< version >}}-jar-with-dependencies.jar \
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- all done in # 1398 ms; that is 0d0h0m1s398ms
 ```
 
-This transcript comes from sax-vsm 2.1.2 from Maven Central on Java 21.0.13.1: `sax-vsm-2.1.2.jar` and its dependencies on the classpath, run as `java -cp <classpath> net.seninp.jmotif.direct.SAXVSMDirectSampler` with the arguments above. The release fat jar holds the same classes and has this main class; run with the command above, it printed the same lines apart from the timing. Timestamps are replaced by `...`. The excerpt omits the DEBUG lines and most evaluated points. Each evaluated point is logged as `@<CV error> <window> <paa> <alphabet>`; the run finishes with the best operating point per numerosity-reduction strategy. The `-w 33 -p 17 -a 15` setting used in section 2 is exactly what the sampler lands on.
+The excerpt is the output of the command above with sax-vsm 2.1.2 on Java 21, with timestamps replaced by `...`; it omits the DEBUG lines and most evaluated points. Each evaluated point is logged as `@<CV error> <window> <paa> <alphabet>`; the run finishes with the best operating point per numerosity-reduction strategy. The MINDIST and NONE searches pick [33, 17, 15], the `-w 33 -p 17 -a 15` setting of section 2; the EXACT search, which section 2 runs, picks [33, 17, 10].
 
 ## 4. See why: the class-characteristic patterns
 

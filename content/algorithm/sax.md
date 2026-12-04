@@ -139,4 +139,6 @@ and MINDIST takes the square root of the sum of their squares, scaled by \(\sqrt
 
 $$ MINDIST(\hat{ts1},\hat{ts2}) = \sqrt{\tfrac{15}{9}} \cdot \sqrt{0.6745^{2} + 0.6745^{2}} \approx 1.23 $$
 
+The CRAN release jmotif 1.3.3 returns 0.8306 for this example because of a bug in `min_dist`, which is fixed on master ([jMotif/jmotif-R#52](https://github.com/jMotif/jmotif-R/pull/52)) and will ship in the next release; the correct value is 1.23144.
+
 The SAX strings come from the z-normalized series, so MINDIST lower-bounds their distance, not the raw distance of 11.42. With the `znorm` function above, the z-normalized series are 4.17 apart and their PAA distance \(\sqrt{15/9} \cdot \sqrt{\sum_{i}(\bar{q}_{i}-\bar{c}_{i})^{2}}\) is 3.88, so the chain of lower bounds holds, very loosely in this toy example: 1.23 ≤ 3.88 ≤ 4.17. With the population-\(\sigma\) z-normalization of the jMotif stack the two distances are 4.32 and 4.02; the strings, and so MINDIST, do not change. In the plot, orange marks the symbol pairs whose distance contributes to the total — the letters that are *not* adjacent in the lookup table.
