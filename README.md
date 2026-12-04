@@ -42,4 +42,5 @@ Pull requests run the same build but do not deploy. There is no `gh-pages` branc
 - Figures: `{{< fig src="name.png" w="800" alt="…" >}}` (images in `static/images/`).
 - Math: `$$ … $$` (display) and `\( … \)` (inline); MathJax loads on pages that contain math.
 - Cross-page links use `{{< ref "/algorithm/sax" >}}`.
+- Release version: `{{< param maven >}}` gives the Maven coordinate and `{{< version >}}` its version part, both from `params.maven` in `hugo.toml`; they also work inside code blocks. A release bump edits that one line. The sentence in `content/classification/_index.md` that names the jar the transcripts came from is literal on purpose: change it only after re-checking the transcripts.
 - The algorithm primer is ordered by each page's `weight`.
