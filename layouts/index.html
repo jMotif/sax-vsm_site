@@ -69,7 +69,7 @@
         <span class="num">maven central</span>
         <h3>Add the dependency</h3>
         {{ $mvn := split site.Params.maven ":" }}
-        <p>SAX-VSM ships as <code>{{ site.Params.maven }}</code> on Maven Central.</p>
+        <p>SAX-VSM ships as <code>{{ site.Params.maven }}</code> on Maven Central. It requires Java 21 or newer.</p>
 <pre><code>&lt;dependency&gt;
   &lt;groupId&gt;{{ index $mvn 0 }}&lt;/groupId&gt;
   &lt;artifactId&gt;{{ index $mvn 1 }}&lt;/artifactId&gt;
