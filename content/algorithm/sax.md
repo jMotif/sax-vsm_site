@@ -30,7 +30,7 @@ $$MINDIST(\hat{Q},\hat{C})\equiv\sqrt{\frac{n}{w}}\sqrt{\sum_{i=1}^{w}(dist(\hat
 
 where the *dist* function is implemented with a lookup table precomputed for the particular alphabet size, as shown in the table below; the value of each cell *(r,c)* is computed as
 
-$$ cell_{(r,c)} = \begin{cases} 0, \text{if} \left|r-c \right| \leq 1 \\ \beta_{\max(r,c)-1} - \beta_{\min(r,c)-1}, \text{otherwise}\end{cases}$$
+$$ cell_{(r,c)} = \begin{cases} 0, \text{if} \left|r-c \right| \leq 1 \\ \beta_{\max(r,c)-1} - \beta_{\min(r,c)}, \text{otherwise}\end{cases}$$
 
 **The lookup table for the 4-letter alphabet**
 
@@ -129,12 +129,12 @@ We use the 4-symbol alphabet {a, b, c, d}, as in the lookup table above. The cor
 
 The SAX transform of ts1 through the 9-frame PAA is **abddccbaa**; the transform of ts2 is **abbccddba**.
 
-The strings differ in positions 3, 4, 6, 7, and 8, but only the differences at positions 3 and 7 count: per the lookup table, adjacent letters (such as `a` and `b` at position 8) are zero distance apart. Summing the table values position by position gives
+The strings differ in positions 3, 4, 6, 7, and 8, but only the differences at positions 3 and 7 count: per the lookup table, adjacent letters (such as `a` and `b` at position 8) are zero distance apart. The per-position distances from the lookup table are
 
-$$ 0 + 0 + 0.67 + 0 + 0 + 0 + 0.67 + 0 + 0 = 1.34 $$
+$$ 0,\; 0,\; 0.67,\; 0,\; 0,\; 0,\; 0.67,\; 0,\; 0 $$
 
-and plugging this into the MINDIST definition above yields
+and MINDIST takes the square root of the sum of their squares, scaled by \(\sqrt{n/w}\):
 
-$$ MINDIST(\hat{ts1},\hat{ts2}) = \sqrt{\tfrac{15}{9}} \cdot \sqrt{0.67^{2} + 0.67^{2}} \approx 1.22 $$
+$$ MINDIST(\hat{ts1},\hat{ts2}) = \sqrt{\tfrac{15}{9}} \cdot \sqrt{0.6745^{2} + 0.6745^{2}} \approx 1.23 $$
 
-which indeed lower-bounds (very loosely, in this toy example) the true Euclidean distance of 11.42. In the plot, orange marks the symbol pairs whose distance contributes to the total — the letters that are *not* adjacent in the lookup table.
+The SAX strings come from the z-normalized series, so MINDIST lower-bounds their distance, not the raw distance of 11.42. With the `znorm` function above, the z-normalized series are 4.17 apart and their PAA distance \(\sqrt{15/9} \cdot \sqrt{\sum_{i}(\bar{q}_{i}-\bar{c}_{i})^{2}}\) is 3.88, so the chain of lower bounds holds, very loosely in this toy example: 1.23 ≤ 3.88 ≤ 4.17. With the population-\(\sigma\) z-normalization of the jMotif stack the two distances are 4.32 and 4.02; the strings, and so MINDIST, do not change. In the plot, orange marks the symbol pairs whose distance contributes to the total — the letters that are *not* adjacent in the lookup table.
