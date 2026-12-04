@@ -5,6 +5,8 @@ pagekind: "reading"
 summary: "How SAX turns a real-valued time series into a string: PAA frames, Gaussian breakpoints, and the lower-bounding MINDIST — with a fully worked example."
 labels:
   - algorithm
+aliases:
+  - /morea/algorithm/SAX.html
 ---
 ## Introduction
 

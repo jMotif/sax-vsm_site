@@ -5,6 +5,8 @@ pagekind: "reading"
 summary: "Why and how time series are standardized to zero mean and unit variance before discretization."
 labels:
   - algorithm
+aliases:
+  - /morea/algorithm/znorm.html
 ---
 **Z-normalization**, also known as "normalization to zero mean and unit of energy", was first mentioned by <a href="../../images/cp95.pdf">Goldin &amp; Kanellakis</a>. The procedure rescales the input vector so that the output has a mean of 0 and a standard deviation of 1:
 
