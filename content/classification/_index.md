@@ -7,7 +7,7 @@ This module walks through classifying time series with the SAX-VSM Java implemen
 
 ## 1. Get the code
 
-SAX-VSM ships on Maven Central as `{{< param maven >}}`. The examples run from the root of [the repository]({{< param github >}}), which holds the data files. Build the self-contained jar there at the release tag, or download `sax-vsm-{{< version >}}-jar-with-dependencies.jar` from the [{{< version >}} release](https://github.com/jMotif/sax-vsm_classic/releases/tag/sax-vsm-{{< version >}}) into `target/`:
+SAX-VSM ships on Maven Central as `{{< param maven >}}`. It requires Java 21 or newer, and Maven to build it; on older Java versions the build fails and the release jar does not start (`UnsupportedClassVersionError`). The examples run from the root of [the repository]({{< param github >}}), which holds the data files. Build the self-contained jar there at the release tag, or download `sax-vsm-{{< version >}}-jar-with-dependencies.jar` from the [{{< version >}} release](https://github.com/jMotif/sax-vsm_classic/releases/tag/sax-vsm-{{< version >}}) into `target/`:
 
 ```bash
 $ git clone https://github.com/jMotif/sax-vsm_classic.git
@@ -55,7 +55,14 @@ $ java -jar target/sax-vsm-{{< version >}}-jar-with-dependencies.jar \
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- @0.86	126.66666666666666	40.0	10.0
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- @1.0	33.333333333333336	40.0	10.0
 ...
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- iteration: 3, minimal value 0.02 at 33, 17, 15
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- MAX allowed iterations num reached
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- min CV error 0.02 reached at [33, 17, 15], will use Params [windowSize=33, paaSize=17, alphabetSize=15, nThreshold=0.01, nrStrategy=MINDIST, cvError=0.02]
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- running sampling for EXACT strategy...
+...
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- min CV error 0.00 reached at [80, 40, 10], [33, 17, 10], will use Params [windowSize=33, paaSize=17, alphabetSize=10, nThreshold=0.01, nrStrategy=EXACT, cvError=0.0]
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- running sampling for NONE strategy...
+...
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- min CV error 0.00 reached at [80, 40, 10], [33, 17, 15], will use Params [windowSize=33, paaSize=17, alphabetSize=15, nThreshold=0.01, nrStrategy=NONE, cvError=0.0]
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- classification results: error 0.06, params: strategy MINDIST, window 33, PAA 17, alphabet 15, ( CV error 0.02)
 #src/resources/data/Gun_Point/Gun_Point_TRAIN, 0.06, MINDIST, 33, 17, 15, 0.02
@@ -63,10 +70,10 @@ $ java -jar target/sax-vsm-{{< version >}}-jar-with-dependencies.jar \
 #src/resources/data/Gun_Point/Gun_Point_TRAIN, 0.02667, EXACT, 33, 17, 10, 0.00
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- classification results: error 0.01333, params: strategy NONE, window 33, PAA 17, alphabet 15, ( CV error 0.00)
 #src/resources/data/Gun_Point/Gun_Point_TRAIN, 0.01333, NONE, 33, 17, 15, 0.00
-... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- all done in # 3000 ms; that is 0d0h0m3s0ms
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- all done in # 1398 ms; that is 0d0h0m1s398ms
 ```
 
-The excerpt omits the DEBUG lines and most evaluated points. Each evaluated point is logged as `@<error> <window> <paa> <alphabet>`; the run finishes with the best operating point per numerosity-reduction strategy. The `-w 33 -p 17 -a 15` setting used in section 2 is exactly what the sampler lands on.
+This transcript comes from sax-vsm 2.1.2 from Maven Central on Java 21.0.13.1: `sax-vsm-2.1.2.jar` and its dependencies on the classpath, run as `java -cp <classpath> net.seninp.jmotif.direct.SAXVSMDirectSampler` with the arguments above. The release fat jar holds the same classes and has this main class; run with the command above, it printed the same lines apart from the timing. Timestamps are replaced by `...`. The excerpt omits the DEBUG lines and most evaluated points. Each evaluated point is logged as `@<CV error> <window> <paa> <alphabet>`; the run finishes with the best operating point per numerosity-reduction strategy. The `-w 33 -p 17 -a 15` setting used in section 2 is exactly what the sampler lands on.
 
 ## 4. See why: the class-characteristic patterns
 
