@@ -6,7 +6,7 @@ ogimage: "cbf_clustering_overview.png"
 ---
 Classification in SAX-VSM merges every training series of a class into **one tf·idf bag per class**. **Clustering** uses the same discretization and weighting but keeps **one bag per series**, then groups those vectors in cosine space. That is useful for exploratory views, dendrograms, or checking whether classes separate before you train a classifier.
 
-The implementation is [`net.seninp.jmotif.cluster`](https://github.com/jMotif/sax-vsm_classic/tree/master/src/main/java/net/seninp/jmotif/cluster) in [sax-vsm_classic]({{< param github >}}) (`net.seninp:sax-vsm:2.1.1`). Distances are **cosine similarity** on tf·idf vectors — the same geometry as the [classifier]({{< ref "/classification" >}}).
+The implementation is [`net.seninp.jmotif.cluster`](https://github.com/jMotif/sax-vsm_classic/tree/master/src/main/java/net/seninp/jmotif/cluster) in [sax-vsm_classic]({{< param github >}}) (`{{< param maven >}}`). Distances are **cosine similarity** on tf·idf vectors — the same geometry as the [classifier]({{< ref "/classification" >}}).
 
 ## 1. CBF example
 
@@ -84,7 +84,7 @@ Expected on the bundled CBF train file: k-means purity **0.90**, single-linkage 
 | `--newick_out` | — | Optional file for hierarchical Newick output |
 
 ```bash
-java -cp "target/sax-vsm-2.1.1-jar-with-dependencies.jar" \
+java -cp "target/sax-vsm-{{< version >}}-jar-with-dependencies.jar" \
   net.seninp.jmotif.cluster.SAXVSMClusteringCLI \
   -train src/resources/data/cbf/CBF_TRAIN -k 3 -w 60 -p 8 -a 6 \
   --init furthest_first --seed 2
@@ -98,6 +98,6 @@ Stdout ends with a summary line and per-cluster label counts, e.g. `clustering r
 - **`Dendrogram`** — `toNewick()`, `partition(k)` for a greedy *k*-way cut
 - **`TextProcessor.perSeriesWordBags`** — build bags yourself if you need custom ids
 
-For publication-style figures, run [`cbf_clustering_plots.R`](https://github.com/jMotif/sax-vsm_classic/blob/master/src/resources/RCode/cbf_clustering_plots.R) from `src/resources/RCode/` (requires [jmotif-R](https://github.com/jMotif/jmotif-R), `ggplot2`, `ggdendro`).
+For publication-style figures, run [`cbf_clustering_plots.R`](https://github.com/jMotif/sax-vsm_classic/blob/master/src/resources/RCode/cbf_clustering_plots.R) from `src/resources/RCode/` (requires [jmotif-R](https://github.com/jMotif/jmotif-R), `ggplot2`, `ggdendro`, `scales`, `gridExtra` and `Cairo`; it also loads `grid`, which ships with base R).
 
 For supervised classification on the same data, see the [classification tutorial]({{< ref "/classification" >}}).

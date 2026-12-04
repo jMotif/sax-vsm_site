@@ -129,7 +129,7 @@ We use the 4-symbol alphabet {a, b, c, d}, as in the lookup table above. The cor
 
 The SAX transform of ts1 through the 9-frame PAA is **abddccbaa**; the transform of ts2 is **abbccddba**.
 
-The strings differ in positions 3, 7, and 8, but only two of those differences count: per the lookup table, adjacent letters (such as `b` and `a` at position 8) are zero distance apart. Summing the table values position by position gives
+The strings differ in positions 3, 4, 6, 7, and 8, but only the differences at positions 3 and 7 count: per the lookup table, adjacent letters (such as `a` and `b` at position 8) are zero distance apart. Summing the table values position by position gives
 
 $$ 0 + 0 + 0.67 + 0 + 0 + 0 + 0.67 + 0 + 0 = 1.34 $$
 
