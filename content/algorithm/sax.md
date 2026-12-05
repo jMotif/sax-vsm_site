@@ -38,10 +38,10 @@ $$ cell_{(r,c)} = \begin{cases} 0, \text{if} \left|r-c \right| \leq 1 \\ \beta_{
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;          | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;          | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;          | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;          |
 |:--------|:----------:|:----------:|:----------:|:----------:|
-| a       | 0          | 0          | 0.67       | 1.34       |
+| a       | 0          | 0          | 0.67       | 1.35       |
 | b       | 0          | 0          | 0          | 0.67       |
 | c       | 0.67       | 0          | 0          | 0          |
-| d       | 1.34       | 0.67       | 0          | 0          |
+| d       | 1.35       | 0.67       | 0          | 0          |
 
 As shown by Lin et al., MINDIST lower-bounds the PAA distance applied frame-by-frame, which in turn lower-bounds the Euclidean distance:
 

@@ -48,7 +48,7 @@ The discretization parameters matter, and guessing them is no fun. The jar's mai
 $ java -jar target/sax-vsm-{{< version >}}-jar-with-dependencies.jar \
     -train src/resources/data/Gun_Point/Gun_Point_TRAIN \
     -test src/resources/data/Gun_Point/Gun_Point_TEST \
-    -wmin 10 -wmax 150 -pmin 5 -pmax 75 -amin 2 -amax 18 --hold_out 1 -i 3
+    -wmin 10 -wmax 150 -pmin 5 -pmax 75 -amin 2 -amax 18 --hold_out 1 -i 3 | grep -v DEBUG
 ...
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- running sampling for MINDIST strategy...
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- iteration: 0, minimal value 0.16 at 80, 40, 10
@@ -70,10 +70,10 @@ $ java -jar target/sax-vsm-{{< version >}}-jar-with-dependencies.jar \
 #src/resources/data/Gun_Point/Gun_Point_TRAIN, 0.02667, EXACT, 33, 17, 10, 0.00
 ... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- classification results: error 0.01333, params: strategy NONE, window 33, PAA 17, alphabet 15, ( CV error 0.00)
 #src/resources/data/Gun_Point/Gun_Point_TRAIN, 0.01333, NONE, 33, 17, 15, 0.00
-... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- all done in # 1398 ms; that is 0d0h0m1s398ms
+... INFO net.seninp.jmotif.direct.SAXVSMDirectSampler -- all done in # 1295 ms; that is 0d0h0m1s295ms
 ```
 
-The excerpt is the output of the command above with sax-vsm 2.1.2 on Java 21, with timestamps replaced by `...`; it omits the DEBUG lines and most evaluated points. Each evaluated point is logged as `@<CV error> <window> <paa> <alphabet>`; the run finishes with the best operating point per numerosity-reduction strategy. The MINDIST and NONE searches pick [33, 17, 15], the `-w 33 -p 17 -a 15` setting of section 2; the EXACT search, which section 2 runs, picks [33, 17, 10].
+The 2.1.2 jar logs at DEBUG: on this run it prints 4,939 lines, 4,841 of them DEBUG lines from the cross-validation, and `grep -v DEBUG` drops those. The excerpt is the filtered output of the command above with sax-vsm 2.1.2 on Java 21, with timestamps replaced by `...`; it omits the parameter summary and most evaluated points. Each evaluated point is logged as `@<CV error> <window> <paa> <alphabet>`; the run finishes with the best operating point per numerosity-reduction strategy. The MINDIST and NONE searches pick [33, 17, 15], the `-w 33 -p 17 -a 15` setting of section 2; the EXACT search, which section 2 runs, picks [33, 17, 10].
 
 ## 4. See why: the class-characteristic patterns
 
